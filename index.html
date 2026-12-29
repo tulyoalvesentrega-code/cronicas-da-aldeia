@@ -966,6 +966,60 @@ forwardConsole(window.console, (line) => realParent.postMessage({ type: 'console
     #time-bar .brk { display: block; flex-basis: 100%; height: 0; }
     #res-bar { font-size: 10.5px; gap: 3px 7px; }
   }
+  #mobile-hud, #mobile-nav, #mobile-sheet { display: none; }
+  @media (max-width: 700px) {
+    #top-left, #minimap-wrap, #coord-pill, #btn-manage, #build-fab, #btn-home { display: none !important; }
+    #top-right { position: fixed; top: 8px; right: 8px; z-index: 26; }
+    #mobile-hud {
+      display: block; position: fixed; top: 8px; left: 8px; right: 58px; z-index: 24;
+      padding: 7px; border: 1px solid #c89a5a; border-radius: 12px;
+      background: rgba(31, 24, 16, .94); color: #f3e6cc; box-shadow: 0 4px 14px rgba(0,0,0,.5);
+      pointer-events: none; font: 11px/1.3 sans-serif;
+    }
+    .mobile-date { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #f0cf6e; font-weight: 700; margin-bottom: 5px; }
+    .mobile-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    .mobile-stat { min-width: 0; padding: 4px 6px; border-radius: 7px; background: rgba(255,230,180,.08); }
+    .mobile-stat span { display: block; color: #cdbb9c; font-size: 9px; }
+    .mobile-stat b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+    .mobile-stat.warn b { color: #ff9a76; }
+    .mobile-tip { margin-top: 5px; color: #e8d5ae; font-size: 10px; }
+    #mobile-nav {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+      position: fixed; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 36;
+      padding: 6px; border: 1px solid #c89a5a; border-radius: 14px;
+      background: rgba(31, 24, 16, .97); box-shadow: 0 4px 16px rgba(0,0,0,.6);
+    }
+    #mobile-nav button {
+      min-width: 0; min-height: 48px; padding: 4px 2px; border: 1px solid #72552e;
+      border-radius: 9px; background: #2b2013; color: #f3e6cc; font: 700 10px/1.2 sans-serif;
+    }
+    #mobile-nav button span { display: block; font-size: 17px; margin-bottom: 2px; }
+    #mobile-nav button.active { background: #76552a; border-color: #e4be75; color: #fff3d4; }
+    #mobile-sheet {
+      display: none; position: fixed; left: 8px; right: 8px;
+      bottom: calc(max(8px, env(safe-area-inset-bottom)) + 68px); z-index: 35;
+      max-height: min(52vh, 430px); overflow: hidden; border: 2px solid #c89a5a;
+      border-radius: 14px; background: #2b1d11; color: #f3e6cc; box-shadow: 0 5px 18px rgba(0,0,0,.7);
+      font: 12px/1.4 sans-serif; touch-action: pan-y;
+    }
+    #mobile-sheet.open { display: flex; flex-direction: column; }
+    .mobile-sheet-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: #2b1d11; border-bottom: 1px solid #73552f; color: #f0cf6e; font-weight: 700; }
+    .mobile-sheet-head button { min-width: 38px; min-height: 36px; }
+    #mobile-sheet-body { overflow-y: auto; padding: 8px 10px; }
+    .mobile-resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .mobile-resource { padding: 6px; border-radius: 7px; background: #3a2a1a; }
+    .mobile-resource b { float: right; color: #f0cf6e; }
+    .mobile-job { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .mobile-job .btn { min-width: 38px; min-height: 36px; }
+    .mobile-job-actions { display: flex; align-items: center; gap: 5px; }
+    #build-bar-wrap { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 68px); }
+    #build-bar { max-height: 70vh; overflow-y: auto; }
+    #inspector { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 70px) !important; }
+    #manage { inset: 8px 8px 8px; }
+    #area-panel { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 68px); }
+    #draft-bar { bottom: 80px; }
+    #toast { bottom: 84px; max-width: calc(100vw - 24px); white-space: normal; text-align: center; }
+  }
 </style>
 </head>
 <body id="artifacts-component-root-html" data-estilo="pintado">
@@ -1632,6 +1686,133 @@ try {
     document.getElementById('season-lbl').textContent = `${milestone().name} • ${s.icon} ${s.name} • Ano ${state.year} (D${state.day})`;
     document.getElementById('temp-lbl').textContent = `${temp}°C • Pts:${state.score}`;
     updateDrawer();
+    updateMobileHUD();
+  }
+
+  function updateMobileHUD() {
+    const hud = document.getElementById('mobile-hud');
+    if (!hud || !state) return;
+    const population = state.villagers.length;
+    const cap = housingCap();
+    const foodDays = Math.floor(totalFood() / (0.25 * Math.max(1, population)));
+    const firewoodDays = Math.floor((state.res.firewood || 0) / (0.08 * (state.season === 3 ? 2.2 : 0.7) * Math.max(1, population)));
+    const free = countRole('livre');
+    let tip = 'A aldeia está estável. Continua a expandir.';
+    if (foodDays < 10) tip = 'Prioridade: reforçar as reservas de comida.';
+    else if (state.season === 3 && firewoodDays < 10) tip = 'Prioridade: preparar mais lenha para o inverno.';
+    else if (free > Math.max(3, population * 0.25)) tip = `${free} aldeões sem trabalho: distribui as profissões.`;
+    hud.innerHTML = `<div class="mobile-date">${document.getElementById('season-lbl').textContent}</div>
+      <div class="mobile-stats">
+        <div class="mobile-stat"><span>👥 Aldeões</span><b>${population} / ${cap}</b></div>
+        <div class="mobile-stat ${foodDays < 10 ? 'warn' : ''}"><span>🥖 Comida</span><b>${foodDays} dias</b></div>
+        <div class="mobile-stat ${firewoodDays < 10 ? 'warn' : ''}"><span>🔥 Lenha</span><b>${firewoodDays} dias</b></div>
+        <div class="mobile-stat"><span>🪙 Prata</span><b>${Math.floor(state.res.silver || 0)}</b></div>
+      </div><div class="mobile-tip">💡 ${tip}</div>`;
+  }
+
+  function openMobileSheet(title, content) {
+    const sheet = document.getElementById('mobile-sheet');
+    if (!sheet) return;
+    document.getElementById('mobile-sheet-title').textContent = title;
+    document.getElementById('mobile-sheet-body').innerHTML = content;
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeMobileSheet() {
+    const sheet = document.getElementById('mobile-sheet');
+    if (!sheet) return;
+    sheet.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.getElementById('mobile-nav').querySelectorAll('[data-mobile-tab]').forEach(item => item.classList.remove('active'));
+  }
+
+  function showMobilePeople() {
+    const jobs = Object.entries(BDEF).filter(([, def]) => def.role);
+    const content = `<div style="margin-bottom:6px;color:#d9c6a3">População: ${state.villagers.length} · Livres: ${countRole('livre')} · Crianças: ${countRole('crianca')}</div>` +
+      jobs.map(([type, def]) => {
+        const buildings = state.buildings.filter(b => b.type === type);
+        const workers = buildings.reduce((sum, b) => sum + b.workers, 0);
+        const slots = buildings.length * def.maxWorkers;
+        return `<div class="mobile-job"><span>${def.icon} ${def.name}</span><span class="mobile-job-actions"><button class="btn" data-mobile-job="${type}" data-d="-1" aria-label="Retirar trabalhador de ${def.name}">−</button><b>${workers}/${slots}</b><button class="btn active" data-mobile-job="${type}" data-d="1" aria-label="Atribuir trabalhador a ${def.name}">+</button></span></div>`;
+      }).join('');
+    openMobileSheet('👥 Pessoas e profissões', content);
+  }
+
+  function showMobileResources() {
+    const rows = Object.entries(RES_NAME).map(([key, name]) =>
+      `<div class="mobile-resource">${name}<b>${Math.floor(state.res[key] || 0)}</b></div>`
+    ).join('');
+    openMobileSheet('📦 Recursos da aldeia', `<div class="mobile-resource-grid">${rows}</div><p style="color:#cdbb9c">Capacidade do armazém: ${storageCap()}</p>`);
+  }
+
+  function initMobileInterface() {
+    const top = document.getElementById('top-hud');
+    top.insertAdjacentHTML('beforebegin', '<section id="mobile-hud" aria-label="Resumo da aldeia"></section>');
+    document.body.insertAdjacentHTML('beforeend', `
+      <nav id="mobile-nav" aria-label="Navegação da aldeia">
+        <button type="button" data-mobile-tab="village"><span>🏡</span>Aldeia</button>
+        <button type="button" data-mobile-tab="build"><span>🔨</span>Construir</button>
+        <button type="button" data-mobile-tab="people"><span>👥</span>Pessoas</button>
+        <button type="button" data-mobile-tab="resources"><span>📦</span>Recursos</button>
+      </nav>
+      <section id="mobile-sheet" role="dialog" aria-modal="false" aria-hidden="true">
+        <header class="mobile-sheet-head"><span id="mobile-sheet-title"></span><button type="button" class="btn" data-mobile-close aria-label="Fechar painel">✕</button></header>
+        <div id="mobile-sheet-body"></div>
+      </section>`);
+    const nav = document.getElementById('mobile-nav');
+    nav.addEventListener('click', event => {
+      const button = event.target.closest('[data-mobile-tab]');
+      if (!button) return;
+      const tab = button.dataset.mobileTab;
+      closeMobileSheet();
+      nav.querySelectorAll('[data-mobile-tab]').forEach(item => item.classList.toggle('active', item === button));
+      if (tab === 'build') {
+        const fab = document.getElementById('build-fab');
+        const bar = document.getElementById('build-bar');
+        if (bar.classList.contains('open')) fab.click();
+        else {
+          if (activeTool) fab.click();
+          fab.click();
+        }
+      } else {
+        const fab = document.getElementById('build-fab');
+        const bar = document.getElementById('build-bar');
+        if (bar.classList.contains('open')) fab.click();
+        if (activeTool) fab.click();
+        if (tab === 'people') {
+          showMobilePeople();
+        } else if (tab === 'resources') {
+          showMobileResources();
+        } else {
+          document.getElementById('inspector').classList.remove('open');
+          document.getElementById('area-panel')?.remove();
+          document.getElementById('manage')?.remove();
+        }
+      }
+    });
+    document.getElementById('mobile-sheet').addEventListener('click', event => {
+      if (event.target.closest('[data-mobile-close]')) {
+        closeMobileSheet();
+        return;
+      }
+      const button = event.target.closest('[data-mobile-job]');
+      if (!button) return;
+      const type = button.dataset.mobileJob;
+      const change = Number(button.dataset.d);
+      const def = BDEF[type];
+      const building = state.buildings.find(item =>
+        item.type === type && (change > 0 ? item.workers < def.maxWorkers && ready(item) : item.workers > 0)
+      );
+      if (!building) return showToast(change > 0 ? `Sem vaga: construa ${def.name}.` : 'Não há trabalhadores para retirar.');
+      manualJob(building, change);
+      saveGame(true);
+      showMobilePeople();
+      updateHUD();
+    });
+    document.getElementById('build-bar').addEventListener('click', event => {
+      if (event.target.closest('.b-row button')) nav.querySelector('[data-mobile-tab="build"]').classList.remove('active');
+    });
   }
 
   function tribePrice(t) {
@@ -3464,6 +3645,7 @@ try {
   if (!loadGame()) state = newState('ALBION-2026', 'normal');
   resize();
   buildToolbar();
+  initMobileInterface();
   updateHUD();
   refreshMenuSummary();
 
