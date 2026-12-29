@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" role="img" aria-labelledby="title desc">
+  <title id="title">Aldeia junto ao lago</title>
+  <desc id="desc">Ilustração original de uma aldeia medieval acolhedora, com um lago, casas, campos, moinho e aldeões.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b6d2c4"/><stop offset="1" stop-color="#e7d9a8"/></linearGradient>
+    <linearGradient id="lake" x2=".8" y2="1"><stop stop-color="#4f91a0"/><stop offset="1" stop-color="#286071"/></linearGradient>
+    <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#96aa68"/><stop offset="1" stop-color="#526d46"/></linearGradient>
+    <pattern id="field" width="38" height="22" patternUnits="userSpaceOnUse"><path d="M0 5H38M0 16H38" stroke="#ad8547" stroke-width="3"/><path d="M8 0v5m16 0v5m-8 6v5m16-5v5" stroke="#e0bc66" stroke-width="2"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect width="1000" height="680" fill="url(#sky)"/>
+  <circle cx="805" cy="112" r="50" fill="#f3d993" opacity=".8"/>
+  <path d="M0 330Q130 150 280 284T570 250T1000 270V680H0Z" fill="#94a86c"/>
+  <path d="M0 392Q180 259 337 361T674 328T1000 350V680H0Z" fill="url(#hill)"/>
+  <path d="M0 230q110-68 218 6t223 0q83-46 172 7v96q-82 40-175 2t-210 7q-119 29-228-4z" fill="#dfce98"/>
+  <path d="M0 242q104-58 215 5t218 0q81-40 164 5v58q-80 32-166 3t-216 5q-111 24-215-5z" fill="url(#lake)"/>
+  <g fill="none" stroke="#9fc6c3" stroke-width="5" opacity=".55">
+    <path d="M24 266h72m95 14h118m271-18h74m-502 40h95m485-5h72"/>
+    <path d="M137 252h40m254 47h64m188-51h35m-574 27h39"/>
+  </g>
+  <path d="M0 365q117 15 218 1t196 16q68 15 140-3v37q-69 19-143 1-98-22-202-8T0 395z" fill="#c6a66b"/>
+  <path d="M0 389q116 12 224-3t199 16q70 16 131-2" fill="none" stroke="#ede0bc" stroke-width="13"/>
+  <path d="M0 457h1000v223H0z" fill="#667d4c"/>
+  <path d="M0 469h1000v211H0z" fill="#718951"/>
+
+  <!-- Field plots -->
+  <path d="M34 523h256v157H34z" fill="#5b452c" stroke="#d4b565" stroke-width="8"/>
+  <path d="M44 535h236v137H44z" fill="url(#field)"/>
+  <path d="M700 520h255v160H700z" fill="#5b452c" stroke="#d4b565" stroke-width="8"/>
+  <path d="M711 532h233v137H711z" fill="url(#field)"/>
+
+  <!-- Main cottage -->
+  <ellipse cx="516" cy="459" rx="120" ry="19" fill="#17261d" opacity=".3" filter="url(#shadow)"/>
+  <path d="M420 375l95-83 99 83v91H420z" fill="#99724b" stroke="#503c2c" stroke-width="8"/>
+  <path d="M396 378l119-108 127 108-22 15-105-89-101 89z" fill="#783f32" stroke="#4b3027" stroke-width="8"/>
+  <path d="M415 370l100-90 107 92M438 347l14 12m31-37 14 13m37 5 15-14m35 42 17-17" fill="none" stroke="#b8694a" stroke-width="8"/>
+  <path d="M490 465v-76q26-37 52 0v76z" fill="#4a3327" stroke="#352a23" stroke-width="6"/>
+  <circle cx="530" cy="428" r="4" fill="#efc875"/>
+  <rect x="436" y="393" width="34" height="31" fill="#f2d574" stroke="#513e2c" stroke-width="6"/>
+  <path d="M453 393v31m-17-16h34" stroke="#75553a" stroke-width="5"/>
+  <rect x="562" y="393" width="34" height="31" fill="#f2d574" stroke="#513e2c" stroke-width="6"/>
+  <path d="M579 393v31m-17-16h34" stroke="#75553a" stroke-width="5"/>
+  <path d="M405 469h227" stroke="#c1b087" stroke-width="13"/>
+  <rect x="563" y="288" width="32" height="59" fill="#72634c" stroke="#493a2b" stroke-width="5"/>
+  <path d="M559 288h40l-9-17h-22z" fill="#4c4a40"/>
+
+  <!-- Workshop -->
+  <ellipse cx="340" cy="489" rx="72" ry="13" fill="#17261d" opacity=".28"/>
+  <path d="M277 422l61-53 64 53v65H277z" fill="#bd9865" stroke="#503c2c" stroke-width="7"/>
+  <path d="M263 425l75-71 79 71-15 12-64-58-61 58z" fill="#d0aa61" stroke="#4b3829" stroke-width="7"/>
+  <path d="M321 487v-43q18-25 37 0v43" fill="#583a29"/>
+  <rect x="286" y="436" width="24" height="23" fill="#f4d67b" stroke="#513e2c" stroke-width="4"/>
+  <path d="M298 436v23m-12-12h24" stroke="#75553a" stroke-width="3"/>
+
+  <!-- Mill -->
+  <ellipse cx="669" cy="488" rx="75" ry="12" fill="#17261d" opacity=".3"/>
+  <path d="M626 416l42-46 44 46v70h-86z" fill="#c3a36a" stroke="#503c2c" stroke-width="7"/>
+  <path d="M614 419l54-63 56 63-14 10-42-48-41 48z" fill="#d5b66e" stroke="#4b3829" stroke-width="7"/>
+  <path d="M653 487v-41q16-22 31 0v41" fill="#583a29"/>
+  <g stroke="#efe2c4" stroke-width="6" stroke-linecap="round">
+    <path d="M669 366v-68m0 68 45-47m-45 47 47 42m-47-42-48 40m48-40-45-49"/>
+  </g>
+  <circle cx="669" cy="366" r="9" fill="#835b35"/>
+
+  <!-- Trees -->
+  <g stroke="#513b29" stroke-width="8">
+    <path d="M134 413v58m83-81v74m577-61v70m95-77v72"/>
+  </g>
+  <g fill="#3f6846" stroke="#34543c" stroke-width="5">
+    <circle cx="133" cy="398" r="32"/><circle cx="108" cy="417" r="24"/><circle cx="156" cy="423" r="25"/>
+    <circle cx="216" cy="383" r="36"/><circle cx="188" cy="406" r="25"/><circle cx="240" cy="410" r="27"/>
+    <circle cx="793" cy="399" r="36"/><circle cx="765" cy="418" r="25"/><circle cx="819" cy="421" r="28"/>
+    <circle cx="890" cy="381" r="35"/><circle cx="867" cy="402" r="24"/><circle cx="919" cy="407" r="26"/>
+  </g>
+  <g fill="#76965a"><circle cx="123" cy="388" r="8"/><circle cx="207" cy="370" r="9"/><circle cx="782" cy="386" r="10"/><circle cx="881" cy="370" r="9"/></g>
+
+  <!-- Villagers -->
+  <g stroke="#322a24" stroke-width="4">
+    <circle cx="467" cy="488" r="11" fill="#c9895d"/><path d="M455 503h24v34h-24z" fill="#416b59"/><path d="M459 537l-4 18m19-18 4 18" fill="none" stroke-width="7"/>
+    <circle cx="565" cy="491" r="11" fill="#d4a36f"/><path d="M553 506h24v32h-24z" fill="#b99558"/><path d="M557 538l-4 18m19-18 4 18" fill="none" stroke-width="7"/>
+    <circle cx="710" cy="493" r="10" fill="#bb8059"/><path d="M699 506h22v30h-22z" fill="#80513b"/><path d="M702 536l-3 17m17-17 3 17" fill="none" stroke-width="6"/>
+  </g>
+  <path d="M451 503h32m99 3h28m114 0h24" stroke="#e4bd70" stroke-width="4"/>
+  <g fill="#e9d8a6" font-family="Georgia,serif" text-anchor="middle">
+    <text x="500" y="82" font-size="17" letter-spacing="5">UM LUGAR PARA TODOS</text>
+    <text x="500" y="122" font-size="33" fill="#fff1ce">CRÓNICAS DA ALDEIA</text>
+  </g>
+  <rect x="1" y="1" width="998" height="678" rx="12" fill="none" stroke="#f0cd83" stroke-opacity=".5" stroke-width="2"/>
+</svg>

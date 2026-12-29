@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251d">
+  <meta name="description" content="Crónicas da Aldeia — um jogo cozy de gestão, comunidade e sobrevivência sazonal.">
+  <link rel="icon" href="data:,">
+  <title>Crónicas da Aldeia — Uma aldeia, muitas histórias</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #19251d;
+      --forest: #20372a;
+      --moss: #718b54;
+      --gold: #efc875;
+      --cream: #f3ead4;
+      --muted: #c3c4a8;
+      --line: rgba(239, 200, 117, .26);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ink); color: var(--cream); font: 16px/1.6 Georgia, "Times New Roman", serif; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    header { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+    .brand-mark { width: 30px; height: 30px; border: 1px solid var(--gold); display: grid; place-items: center; transform: rotate(45deg); }
+    .brand-mark span { transform: rotate(-45deg); }
+    nav { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 14px; }
+    nav a { text-decoration: none; }
+    nav a:hover { color: var(--gold); }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--gold); border-radius: 4px; background: var(--gold); color: #242316; text-decoration: none; font-weight: bold; transition: transform .18s, background .18s; }
+    .button:hover { transform: translateY(-2px); background: #f7d995; }
+    .button.ghost { background: transparent; color: var(--cream); }
+    .hero { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 36px; padding: 42px 0 58px; }
+    .eyebrow { color: var(--gold); font: 12px/1.4 Arial, sans-serif; letter-spacing: .19em; text-transform: uppercase; }
+    h1 { max-width: 600px; margin: 13px 0 14px; font-size: clamp(42px, 6vw, 72px); line-height: .99; font-weight: 500; letter-spacing: -.04em; }
+    h1 em { color: var(--gold); font-weight: 400; }
+    .lede { max-width: 490px; color: var(--muted); font-size: 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 26px; }
+    .hero-art { position: relative; }
+    .hero-art img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 24px 70px #080f0b99; }
+    .caption { position: absolute; right: 12px; bottom: 12px; padding: 6px 10px; border-radius: 3px; background: #17251ddd; color: var(--cream); font: 11px Arial, sans-serif; letter-spacing: .08em; }
+    .facts { display: flex; flex-wrap: wrap; gap: 10px; padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font: 12px Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .facts span { padding-right: 17px; }
+    .facts span + span { border-left: 1px solid var(--line); padding-left: 17px; }
+    section { padding: 70px 0; }
+    .section-head { max-width: 650px; margin-bottom: 26px; }
+    h2 { margin: 8px 0 8px; font-size: clamp(30px, 4vw, 44px); font-weight: 500; line-height: 1.1; }
+    .section-head p, .note { color: var(--muted); }
+    .trailer { overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: #0c1510; }
+    .trailer video { display: block; width: 100%; max-height: 720px; aspect-ratio: 16/9; object-fit: contain; background: #0b100d; }
+    .video-foot { display: flex; justify-content: space-between; gap: 14px; padding: 12px 16px; color: var(--muted); font: 12px Arial, sans-serif; }
+    .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--forest); }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 12px 14px; color: var(--muted); font-size: 14px; }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .pillar { padding: 22px; border-top: 2px solid var(--gold); background: #203228; }
+    .pillar .icon { font-size: 26px; }
+    .pillar h3 { margin: 9px 0 5px; font-size: 20px; font-weight: 500; }
+    .pillar p { margin: 0; color: var(--muted); font-size: 14px; }
+    .story { display: grid; grid-template-columns: .8fr 1.2fr; gap: 34px; align-items: start; border-top: 1px solid var(--line); }
+    .story p { margin-top: 0; color: var(--muted); }
+    footer { padding: 26px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer .footrow { display: flex; justify-content: space-between; gap: 18px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 560px); }
+      nav a:not(.button) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 25px; padding-top: 30px; }
+      .hero-art { order: -1; }
+      .hero-art img { max-height: 310px; object-fit: cover; }
+      .facts { gap: 8px; font-size: 10px; }
+      .facts span { padding-right: 9px; }
+      .facts span + span { padding-left: 9px; }
+      section { padding: 50px 0; }
+      .screens, .story { grid-template-columns: 1fr; }
+      .pillars { grid-template-columns: 1fr; }
+      footer .footrow { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top" style="text-decoration:none"><span class="brand-mark"><span>✦</span></span> Crónicas da Aldeia</a>
+      <nav aria-label="Navegação principal">
+        <a href="#jogo">O jogo</a>
+        <a href="#aldeia">A aldeia</a>
+        <a href="#origens">Origens</a>
+        <a class="button" href="../">Jogar agora</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" style="padding-top:22px">
+        <div>
+          <div class="eyebrow">Um jogo cozy de gestão e comunidade</div>
+          <h1>Uma aldeia.<br><em>Muitas histórias.</em></h1>
+          <p class="lede">Ergue casas, organiza ofícios e cuida das pessoas. Cada estação muda a paisagem — e os desafios da vida em comunidade.</p>
+          <div class="actions">
+            <a class="button" href="../">Entrar na aldeia&nbsp; →</a>
+            <a class="button ghost" href="#jogo">Ver apresentação&nbsp; ↓</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="aldeia-gerada.svg" alt="Ilustração original de uma aldeia medieval junto a um lago, com casas, campos e aldeões">
+          <span class="caption">CONSTRÓI UMA VIDA EM COMUM</span>
+        </div>
+      </section>
+
+      <div class="facts" aria-label="Características">
+        <span>Gestão acolhedora</span><span>Vida comunitária</span><span>Estações dinâmicas</span><span>Jogo web 2D</span>
+      </div>
+
+      <section id="jogo">
+        <div class="section-head">
+          <div class="eyebrow">Um olhar sobre o jogo</div>
+          <h2>Do primeiro dia à próxima estação.</h2>
+          <p>Explora o menu, percorre o mapa, distribui trabalho e acompanha o ritmo da aldeia nesta pequena visita guiada.</p>
+        </div>
+        <div class="trailer">
+          <video controls playsinline preload="metadata" poster="aldeia-gerada.svg">
+            <source src="gameplay.webm" type="video/webm">
+            O teu navegador não suporta a reprodução deste vídeo.
+          </video>
+          <div class="video-foot"><span>VISITA GUIADA · MENU, MAPA E GESTÃO</span><span>Crónicas da Aldeia</span></div>
+        </div>
+      </section>
+
+      <section id="aldeia">
+        <div class="section-head">
+          <div class="eyebrow">A aldeia em movimento</div>
+          <h2>Um lugar feito de pessoas.</h2>
+          <p>O mapa é mais do que cenário: é o espaço onde os habitantes trabalham, se encontram e constroem uma vida partilhada.</p>
+        </div>
+        <div class="screens">
+          <figure><img src="menu.png" alt="Ecrã de entrada de Crónicas da Aldeia"><figcaption>O menu: começa uma nova aldeia ou retoma a tua gravação.</figcaption></figure>
+          <figure><img src="jogo.png" alt="Vista de jogo da aldeia com edifícios e habitantes"><figcaption>Em jogo: edifícios, habitantes, recursos e o ciclo das estações.</figcaption></figure>
+          <figure><img src="gestao.png" alt="Painel de gestão da aldeia com edifícios e profissões"><figcaption>Gestão: acompanha edifícios, profissões e limites de produção.</figcaption></figure>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div class="eyebrow">O que podes fazer</div>
+          <h2>Pequenas decisões. Uma aldeia inteira.</h2>
+        </div>
+        <div class="pillars">
+          <article class="pillar"><div class="icon">🏡</div><h3>Construir</h3><p>Planeia casas, oficinas, campos e serviços para fazer crescer a comunidade.</p></article>
+          <article class="pillar"><div class="icon">🧑‍🌾</div><h3>Organizar</h3><p>Atribui profissões e acompanha a produção dos recursos essenciais.</p></article>
+          <article class="pillar"><div class="icon">🍂</div><h3>Adaptar</h3><p>Prepara comida, lenha e abrigo enquanto primavera, verão, outono e inverno passam.</p></article>
+        </div>
+      </section>
+
+      <section id="origens" class="story">
+        <div><div class="eyebrow">Sobre o projeto</div><h2>Uma ideia a ganhar vida.</h2></div>
+        <div>
+          <p><strong>Crónicas da Aldeia</strong> é um protótipo independente de jogo de gestão comunitária, criado principalmente com assistência de IA — em particular, Claude — e apoio de outras ferramentas de IA ao longo do processo.</p>
+          <p>Entre as referências de inspiração estão <em>Banished</em>, pela gestão e sobrevivência da povoação, e <em>Albion Online</em>, pelo imaginário medieval. O projeto não é oficial nem está afiliado a esses jogos ou às suas editoras.</p>
+          <p class="note">O jogo está em desenvolvimento. As imagens do jogo nesta página são capturas reais; a ilustração da capa foi criada especificamente para esta apresentação.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer><div class="footrow"><span>© Crónicas da Aldeia · Projeto independente</span><a href="../">Jogar o protótipo →</a></div></footer>
+  </div>
+</body>
+</html>

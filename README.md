@@ -19,6 +19,12 @@ O protótipo foi criado principalmente com assistência da plataforma **Claude**
 - Sistema de povoamento e bem-estar
 - Página separada para validação de novas artes
 
+## Apresentação
+
+Visita guiada com ilustração original, capturas do menu e da aldeia e vídeo de gameplay:
+
+https://tulyoalvesentrega-code.github.io/cronicas-da-aldeia/apresentacao/
+
 ## Executar localmente
 
 ```bash
