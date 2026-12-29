@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Crónicas da Aldeia — Novos Elementos</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #20170f; color: #f4e4bd; font: 16px/1.45 Georgia, serif; }
+    main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { margin: 0 0 6px; color: #ffe1a1; }
+    .intro { margin: 0 0 28px; color: #cbb990; }
+    section { margin: 24px 0; padding: 18px; border: 2px solid #a17a3c; border-radius: 16px; background: #302218; }
+    section > h2 { margin: 0 0 14px; }
+    .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .card { min-height: 230px; padding: 14px; text-align: center; border: 1px solid #80643b; border-radius: 12px; background: #ede1b8; color: #332516; }
+    .card h3 { margin: 0 0 8px; }
+    .preview { height: 176px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background:
+      linear-gradient(45deg, #6d9c56 25%, transparent 25%, transparent 75%, #6d9c56 75%),
+      linear-gradient(45deg, #6d9c56 25%, #7ead62 25%, #7ead62 75%, #6d9c56 75%);
+      background-size: 28px 28px; background-position: 0 0, 14px 14px; }
+    .preview.snow { background:
+      linear-gradient(45deg, #dfe7e8 25%, transparent 25%, transparent 75%, #dfe7e8 75%),
+      linear-gradient(45deg, #dfe7e8 25%, #edf2ef 25%, #edf2ef 75%, #dfe7e8 75%);
+      background-size: 28px 28px; background-position: 0 0, 14px 14px; }
+    .preview svg { width: 160px; height: 160px; filter: drop-shadow(0 5px 2px rgba(31,22,12,.28)); image-rendering: pixelated; }
+    .tag { display: inline-block; margin-top: 8px; padding: 4px 9px; border: 1px solid #7d643a; border-radius: 999px; background: #fff8dc; font-size: 13px; }
+    @media (max-width: 760px) { .options { grid-template-columns: 1fr; } .card { min-height: 210px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Novos elementos — propostas de estilo</h1>
+  <p class="intro">Estilo pixel art medieval coerente com o mapa atual. Cada elemento apresenta três níveis de evolução e ainda não está ligado ao jogo.</p>
+
+  <section>
+    <h2>Soldados — 3 evoluções</h2>
+    <div class="options">
+      <article class="card"><h3>Evolução 1 · Recruta</h3><div class="preview"><svg viewBox="0 0 64 64" aria-label="Recruta">
+        <ellipse cx="32" cy="58" rx="18" ry="4" fill="#3f3328" opacity=".45"/>
+        <rect x="26" y="12" width="12" height="13" rx="4" fill="#b9784c"/><rect x="22" y="8" width="20" height="8" rx="3" fill="#5b4b3d"/>
+        <rect x="24" y="24" width="16" height="21" rx="3" fill="#73513b"/><rect x="27" y="25" width="10" height="18" fill="#9a6442"/>
+        <rect x="19" y="27" width="7" height="17" rx="3" fill="#b9784c"/><rect x="38" y="27" width="7" height="17" rx="3" fill="#b9784c"/>
+        <rect x="24" y="45" width="7" height="12" fill="#5a4433"/><rect x="33" y="45" width="7" height="12" fill="#5a4433"/>
+        <ellipse cx="17" cy="38" rx="7" ry="9" fill="#9b6a43"/><path d="M13 38h8v7h-8z" fill="#bfc5bf"/>
+        <rect x="44" y="18" width="3" height="38" rx="2" fill="#7a5a37"/>
+      </svg></div><span class="tag">Roupa reforçada · escudo</span></article>
+      <article class="card"><h3>Evolução 2 · Soldado</h3><div class="preview"><svg viewBox="0 0 64 64" aria-label="Soldado">
+        <ellipse cx="32" cy="58" rx="18" ry="4" fill="#3f3328" opacity=".45"/>
+        <rect x="26" y="12" width="12" height="13" rx="4" fill="#d39a68"/><rect x="21" y="8" width="22" height="9" rx="4" fill="#263f63"/>
+        <rect x="23" y="23" width="18" height="22" rx="3" fill="#315985"/><rect x="26" y="24" width="12" height="19" fill="#5b7f96"/>
+        <rect x="18" y="27" width="8" height="18" rx="3" fill="#d39a68"/><rect x="38" y="27" width="8" height="18" rx="3" fill="#d39a68"/>
+        <rect x="24" y="45" width="7" height="12" fill="#3c4654"/><rect x="33" y="45" width="7" height="12" fill="#3c4654"/>
+        <ellipse cx="17" cy="38" rx="8" ry="10" fill="#d39a68"/><path d="M12 38h10v8H12z" fill="#6f91a9"/>
+        <rect x="44" y="18" width="3" height="38" rx="2" fill="#8a653e"/><path d="M40 19h11l-3-8h-5z" fill="#cfd6d3"/>
+      </svg></div><span class="tag">Capacete · couraça · espada</span></article>
+      <article class="card"><h3>Evolução 3 · Veterano</h3><div class="preview"><svg viewBox="0 0 64 64" aria-label="Veterano">
+        <ellipse cx="32" cy="58" rx="18" ry="4" fill="#3f3328" opacity=".45"/>
+        <rect x="26" y="12" width="12" height="13" rx="4" fill="#c78e5d"/><path d="M20 15h24l-3-9H23z" fill="#4d5964"/>
+        <rect x="22" y="22" width="20" height="24" rx="3" fill="#596a75"/><rect x="26" y="23" width="12" height="21" fill="#798d99"/>
+        <rect x="17" y="27" width="9" height="18" rx="3" fill="#c78e5d"/><rect x="38" y="27" width="9" height="18" rx="3" fill="#c78e5d"/>
+        <rect x="24" y="46" width="7" height="11" fill="#3e4650"/><rect x="33" y="46" width="7" height="11" fill="#3e4650"/>
+        <ellipse cx="16" cy="38" rx="8" ry="10" fill="#c78e5d"/><path d="M10 38h12v9H10z" fill="#7d8e99"/><path d="M16 31v14" stroke="#d8b66a" stroke-width="2"/>
+        <rect x="45" y="17" width="3" height="39" rx="2" fill="#8a653e"/><path d="M41 18h12l-4-8h-4z" fill="#dfe5e2"/>
+      </svg></div><span class="tag">Placa metálica · escudo reforçado</span></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Poços — 3 evoluções</h2>
+    <div class="options">
+      <article class="card"><h3>Evolução 1 · Poço simples</h3><div class="preview"><svg viewBox="0 0 64 64" aria-label="Poço simples">
+        <ellipse cx="32" cy="56" rx="21" ry="5" fill="#4e4a3d" opacity=".45"/><ellipse cx="32" cy="49" rx="19" ry="7" fill="#806b50"/>
+        <ellipse cx="32" cy="46" rx="12" ry="4" fill="#315460"/><rect x="16" y="43" width="32" height="9" rx="3" fill="#9d8054"/>
+        <rect x="20" y="35" width="24" height="10" fill="#694932"/><rect x="18" y="32" width="28" height="5" fill="#b9a071"/>
+        <rect x="20" y="20" width="4" height="13" fill="#704932"/><rect x="40" y="20" width="4" height="13" fill="#704932"/>
+        <path d="M16 20h32l-5-7H21z" fill="#8d2f29"/><path d="M21 13h22l-4-4H25z" fill="#b24a3d"/>
+      </svg></div><span class="tag">Madeira · água</span></article>
+      <article class="card"><h3>Evolução 2 · Poço de pedra</h3><div class="preview"><svg viewBox="0 0 64 64" aria-label="Poço de pedra">
+        <ellipse cx="32" cy="56" rx="22" ry="5" fill="#4e4a3d" opacity=".45"/><ellipse cx="32" cy="48" rx="21" ry="8" fill="#777769"/>
+        <ellipse cx="32" cy="45" rx="14" ry="5" fill="#315460"/><rect x="13" y="44" width="38" height="8" rx="3" fill="#9a9a87"/>
+        <rect x="17" y="37" width="30" height="9" fill="#777769"/><rect x="20" y="33" width="24" height="7" fill="#aaa896"/>
+        <rect x="20" y="19" width="5" height="15" fill="#7d6a50"/><rect x="39" y="19" width="5" height="15" fill="#7d6a50"/>
+        <path d="M16 19h32l-5-8H21z" fill="#4f5c62"/><circle cx="32" cy="25" r="4" fill="#513922"/><rect x="31" y="25" width="2" height="11" fill="#6b4a31"/>
+      </svg></div><span class="tag">Base de pedra · cobertura</span></article>
+      <article class="card"><h3>Evolução 3 · Poço cerimonial</h3><div class="preview"><svg viewBox="0 0 64 64" aria-label="Poço cerimonial">
+        <ellipse cx="32" cy="56" rx="23" ry="5" fill="#4e4a3d" opacity=".45"/><ellipse cx="32" cy="48" rx="22" ry="8" fill="#a68b5d"/>
+        <ellipse cx="32" cy="44" rx="15" ry="6" fill="#315460"/><rect x="12" y="43" width="40" height="9" rx="3" fill="#b9a071"/>
+        <rect x="16" y="35" width="32" height="10" fill="#817654"/><rect x="20" y="31" width="24" height="7" fill="#c2a96f"/>
+        <rect x="18" y="17" width="6" height="17" fill="#8b7049"/><rect x="40" y="17" width="6" height="17" fill="#8b7049"/>
+        <path d="M14 17h36l-7-9H21z" fill="#4a5960"/><path d="M21 8h22l-5-5H26z" fill="#71817e"/>
+        <circle cx="32" cy="23" r="5" fill="#5f472f"/><circle cx="32" cy="23" r="2" fill="#d4b66f"/>
+      </svg></div><span class="tag">Pedra ornamentada · símbolo</span></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Torres dos arqueiros — 3 evoluções</h2>
+    <div class="options">
+      <article class="card"><h3>Evolução 1 · Torre de vigia</h3><div class="preview snow"><svg viewBox="0 0 64 64" aria-label="Torre de vigia">
+        <ellipse cx="32" cy="58" rx="19" ry="4" fill="#4e4a3d" opacity=".45"/><rect x="21" y="27" width="22" height="29" fill="#795138"/>
+        <rect x="16" y="23" width="32" height="9" fill="#9f6c42"/><rect x="18" y="11" width="28" height="14" fill="#7a5538"/>
+        <path d="M14 12h36l-5-7H19z" fill="#6d4a33"/><rect x="28" y="36" width="8" height="12" fill="#3e3027"/>
+        <rect x="24" y="14" width="16" height="7" fill="#4f3d31"/><rect x="29" y="16" width="6" height="4" fill="#2d2722"/>
+      </svg></div><span class="tag">Madeira · plataforma baixa</span></article>
+      <article class="card"><h3>Evolução 2 · Torre defensiva</h3><div class="preview snow"><svg viewBox="0 0 64 64" aria-label="Torre defensiva">
+        <ellipse cx="32" cy="58" rx="20" ry="4" fill="#4e4a3d" opacity=".45"/><rect x="18" y="27" width="28" height="29" fill="#7d8586"/>
+        <rect x="15" y="21" width="34" height="11" fill="#6e7778"/><rect x="13" y="16" width="38" height="8" fill="#4d5d69"/>
+        <path d="M16 16h32l-5-8H21z" fill="#263b54"/><rect x="28" y="36" width="8" height="14" fill="#3d4142"/>
+        <rect x="23" y="24" width="18" height="6" fill="#303943"/><rect x="29" y="25" width="6" height="3" fill="#e0d3a6"/>
+      </svg></div><span class="tag">Pedra · ameias · cobertura</span></article>
+      <article class="card"><h3>Evolução 3 · Torre de elite</h3><div class="preview snow"><svg viewBox="0 0 64 64" aria-label="Torre de elite">
+        <ellipse cx="32" cy="58" rx="21" ry="4" fill="#4e4a3d" opacity=".45"/><rect x="16" y="25" width="32" height="31" fill="#69787a"/>
+        <rect x="13" y="19" width="38" height="12" fill="#536268"/><rect x="10" y="15" width="44" height="8" fill="#3f4f62"/>
+        <path d="M13 15h38l-7-9H20z" fill="#263b54"/><rect x="27" y="36" width="10" height="15" fill="#30383e"/>
+        <rect x="21" y="22" width="22" height="7" fill="#303943"/><rect x="29" y="23" width="6" height="4" fill="#f0d58e"/>
+        <rect x="18" y="15" width="5" height="7" fill="#263b54"/><rect x="41" y="15" width="5" height="7" fill="#263b54"/>
+      </svg></div><span class="tag">Dupla ameia · maior altura · sinais</span></article>
+    </div>
+  </section>
+</main>
+</body>
+</html>
