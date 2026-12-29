@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251d">
+  <link rel="icon" href="data:,">
+  <title>Crónicas da Aldeia — Modelos de interface</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #f3e5bf;
+      --gold: #e8bd65;
+      --ink: #241a10;
+      --muted: #d7c8a8;
+      --green: #35523b;
+      --dark: #17241b;
+      --line: rgba(52,36,19,.4);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #18251c; color: var(--paper); font: 15px/1.5 system-ui, sans-serif; }
+    .page { width: min(1200px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 52px; }
+    header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .eyebrow { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 5px 0 2px; font: 500 clamp(29px, 4vw, 43px)/1.1 Georgia,serif; }
+    .lead { max-width: 650px; margin: 8px 0 0; color: #c7c9b4; }
+    .game-link { color: var(--gold); white-space: nowrap; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 22px 0 10px; }
+    .tab { cursor: pointer; min-height: 56px; padding: 9px 13px; border: 1px solid #678058; border-radius: 9px; background: #23362a; color: #e9e2ca; text-align: left; }
+    .tab b { display: block; font-size: 14px; }
+    .tab small { color: #bfcaad; }
+    .tab[aria-selected="true"] { border-color: var(--gold); background: #465e3e; box-shadow: inset 0 0 0 1px #e8bd6555; }
+    .model-note { min-height: 47px; margin-bottom: 12px; color: #c7c9b4; font-size: 13px; }
+    .stage { position: relative; overflow: hidden; aspect-ratio: 16 / 9; min-height: 380px; border: 2px solid #9a7a43; border-radius: 12px; background: #617b4e; box-shadow: 0 16px 45px #090f0b77; isolation: isolate; }
+    .map { position: absolute; inset: 0; z-index: -2; background: url('mapa.png') center 53% / cover no-repeat; transform: scale(1.015); }
+    .map-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0d160a33, transparent 35%, transparent 65%, #0d160a44); pointer-events: none; }
+    .glass { border: 1px solid #fff3cc99; background: #241a10dc; color: var(--paper); box-shadow: 0 4px 12px #1118; backdrop-filter: blur(3px); }
+    .tiny { font-size: 11px; }
+    .resource { display: flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1px solid #9b7846; border-radius: 20px; background: #f5e8cddd; color: #392918; font-weight: 750; white-space: nowrap; }
+    .resource i { color: #706042; font-style: normal; font-size: 10px; }
+    .time { display: flex; align-items: center; gap: 10px; color: #392918; font-weight: 750; }
+    .speed { padding: 5px 8px; border-radius: 6px; background: #372515; color: #ffe6ae; font-size: 11px; }
+    .action { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 7px 12px; border: 1px solid #caa253; border-radius: 7px; background: #4a321d; color: #f8edcf; font-weight: 750; white-space: nowrap; }
+    .action.primary { background: #dfb55d; color: #2a2115; }
+    .mini-card { padding: 10px; border-radius: 8px; background: #f4e7cadd; color: #302416; box-shadow: 0 3px 8px #1115; }
+    .bar-title { font-size: 10px; font-weight: 900; letter-spacing: .08em; color: #715629; text-transform: uppercase; }
+    .bar-value { font-size: 14px; font-weight: 850; }
+    .bar-sub { color: #655640; font-size: 10px; }
+    .need { display: flex; align-items: center; gap: 7px; }
+    .meter { width: 54px; height: 6px; overflow: hidden; border-radius: 8px; background: #c5b28a; }
+    .meter span { display: block; height: 100%; background: #62914f; }
+    .badge { padding: 3px 7px; border-radius: 20px; background: #4a633d; color: white; font-size: 10px; font-weight: 800; }
+    .hint { padding: 8px 10px; border-radius: 7px; background: #17251dcc; color: #fff3d4; font-size: 11px; }
+
+    /* Modelo 1: topo compacto e ações persistentes. */
+    .model-one .resource-strip { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; }
+    .model-one .resource-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .model-one .day-pill { min-width: 190px; padding: 7px 10px; border-radius: 9px; background: #f3e5bf; color: #342516; }
+    .model-one .day-pill b { display: block; }
+    .model-one .quick-actions { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; justify-content: center; gap: 8px; max-width: calc(100% - 24px); padding: 8px; border-radius: 12px; }
+    .model-one .objective { position: absolute; right: 14px; bottom: 80px; width: 190px; }
+    .model-one .objective .mini-card { display: flex; justify-content: space-between; gap: 8px; }
+
+    /* Modelo 2: gestão sempre visível numa coluna lateral. */
+    .model-two .resource-side { position: absolute; inset: 12px auto 12px 12px; width: 185px; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px; }
+    .model-two .resource-side .mini-card { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 9px; }
+    .model-two .day-top { position: absolute; top: 12px; left: 210px; right: 12px; display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 10px; }
+    .model-two .task { position: absolute; top: 75px; right: 12px; width: 222px; }
+    .model-two .task .mini-card { border-left: 4px solid #d5a74e; }
+    .model-two .context { position: absolute; left: 210px; bottom: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px; border-radius: 10px; }
+    .model-two .map-help { position: absolute; left: 210px; top: 79px; }
+
+    /* Modelo 3: informação e navegação pensadas primeiro para telemóvel. */
+    .model-three .mobile-frame { position: absolute; inset: 12px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; }
+    .model-three .mobile-top { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 10px; }
+    .model-three .needs { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; }
+    .model-three .needs .mini-card { padding: 6px 7px; text-align: center; }
+    .model-three .needs .bar-title { font-size: 9px; }
+    .model-three .needs .bar-value { font-size: 12px; }
+    .model-three .mobile-map-space { position: relative; }
+    .model-three .event-card { position: absolute; top: 8px; left: 8px; width: min(230px,65%); }
+    .model-three .nav-bottom { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; padding: 7px; border-radius: 12px; }
+    .model-three .nav-bottom .action { min-width: 0; flex-direction: column; justify-content: center; gap: 1px; min-height: 48px; padding: 3px; font-size: 10px; }
+    .model-three .nav-bottom .action span:first-child { font-size: 17px; }
+    [hidden] { display: none !important; }
+    .legend { display: flex; justify-content: space-between; gap: 15px; margin-top: 11px; color: #b6bca9; font-size: 11px; }
+
+    @media (max-width: 700px) {
+      .page { width: calc(100% - 20px); padding-top: 18px; }
+      header { align-items: flex-start; }
+      .game-link { font-size: 11px; }
+      .tabs { grid-template-columns: 1fr; gap: 6px; }
+      .tab { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .tab b, .tab small { display: inline; }
+      .stage { aspect-ratio: 4 / 5; min-height: 500px; }
+      .model-one .resource-strip { display: block; }
+      .model-one .resource-group { max-width: 100%; }
+      .model-one .day-pill { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; }
+      .model-one .objective { right: 10px; bottom: 86px; width: 160px; }
+      .model-one .quick-actions { left: 8px; right: 8px; bottom: 8px; transform: none; max-width: none; flex-wrap: wrap; }
+      .model-one .quick-actions .action { flex: 1; justify-content: center; font-size: 11px; }
+      .model-two .resource-side { width: 125px; gap: 5px; padding: 6px; }
+      .model-two .resource-side .mini-card { padding: 5px 6px; }
+      .model-two .resource-side .bar-sub { display: none; }
+      .model-two .day-top { left: 144px; padding: 7px; font-size: 11px; }
+      .model-two .task { top: 65px; right: 8px; width: 152px; font-size: 11px; }
+      .model-two .context { left: 144px; right: 8px; flex-wrap: wrap; font-size: 11px; }
+      .model-two .map-help { left: 144px; top: 65px; max-width: 145px; }
+      .model-three .mobile-frame { inset: 8px; }
+      .model-three .needs { grid-template-columns: repeat(2,1fr); }
+      .model-three .needs .mini-card { display: flex; align-items: center; justify-content: space-between; text-align: left; }
+      .model-three .needs .meter { width: 37px; }
+      .legend { flex-direction: column; gap: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <div class="eyebrow">Crónicas da Aldeia · protótipos</div>
+        <h1>Três maneiras de gerir a aldeia</h1>
+        <p class="lead">Compara três propostas de interface sobre o mapa real do jogo. Escolhe um modelo para veres como mudam os recursos, as prioridades e as ações principais.</p>
+      </div>
+      <a class="game-link" href="../">← Voltar ao jogo</a>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Modelos de interface">
+      <button class="tab" id="tab-one" role="tab" aria-selected="true" aria-controls="model-one"><b>1 · Gestão rápida</b><small>HUD compacto · decisões num relance</small></button>
+      <button class="tab" id="tab-two" role="tab" aria-selected="false" aria-controls="model-two"><b>2 · Painel estratégico</b><small>Recursos e tarefas sempre visíveis</small></button>
+      <button class="tab" id="tab-three" role="tab" aria-selected="false" aria-controls="model-three"><b>3 · Mobile intuitivo</b><small>Toque fácil · prioridades claras</small></button>
+    </div>
+    <div class="model-note" id="model-note" aria-live="polite">Ideal para jogar em computador: recursos essenciais no topo e Construir, Gestão e Aldeões sempre acessíveis em baixo.</div>
+
+    <section class="stage model-one" id="stage" aria-label="Pré-visualização interativa do modelo">
+      <div class="map" aria-hidden="true"></div><div class="map-shade" aria-hidden="true"></div>
+      <div id="model-one" role="tabpanel" aria-labelledby="tab-one">
+        <div class="resource-strip glass">
+          <div class="resource-group">
+            <span class="resource">👥 12/12 <i>aldeões</i></span>
+            <span class="resource">🍲 49 <i>comida</i></span>
+            <span class="resource">🪵 136 <i>lenha</i></span>
+            <span class="resource">🪙 192 <i>prata</i></span>
+          </div>
+          <div class="day-pill"><b>🌱 Primavera · Ano 1, Dia 3</b><span class="speed">⏸ &nbsp;1× &nbsp;2×</span></div>
+        </div>
+        <div class="objective">
+          <div class="mini-card"><div><div class="bar-title">Prioridade</div><div class="bar-value">Preparar o inverno</div><div class="bar-sub">Comida e lenha para todos</div></div><span class="badge">1 tarefa</span></div>
+        </div>
+        <div class="quick-actions glass">
+          <span class="action primary">🔨 Construir</span><span class="action">🏗️ Gestão</span><span class="action">👥 Aldeões</span><span class="action">📜 Registo</span>
+        </div>
+      </div>
+      <div id="model-two" role="tabpanel" aria-labelledby="tab-two" hidden>
+        <aside class="resource-side glass">
+          <div class="eyebrow">Recursos</div>
+          <div class="mini-card"><span>🍲 Comida</span><b>49</b></div>
+          <div class="mini-card"><span>🔥 Lenha</span><b>66</b></div>
+          <div class="mini-card"><span>🪵 Troncos</span><b>136</b></div>
+          <div class="mini-card"><span>🪨 Pedra</span><b>70</b></div>
+          <div class="mini-card"><span>🪙 Prata</span><b>192</b></div>
+          <div class="mini-card"><span>👥 População</span><b>12/12</b></div>
+          <span class="tiny">Armazém · capacidade 500</span>
+        </aside>
+        <div class="day-top glass"><b>🌱 Primavera · Ano 1 · Dia 3</b><span class="speed">⏸ &nbsp; 1× &nbsp; 2×</span></div>
+        <div class="task"><div class="mini-card"><div class="bar-title">Atenção da aldeia</div><b>Sem lugares livres</b><div class="bar-sub">Constrói uma casa para receber viajantes.</div><div style="margin-top:7px"><span class="badge">Ver casas →</span></div></div></div>
+        <div class="map-help hint">Seleciona um edifício no mapa para gerir trabalhadores, produção e melhorias.</div>
+        <div class="context glass"><span><b>🏠 Casa</b> · 4 lugares · Nv. 1</span><span class="action primary">⬆ Melhorar</span><span class="action">📍 Centrar</span></div>
+      </div>
+      <div id="model-three" role="tabpanel" aria-labelledby="tab-three" hidden>
+        <div class="mobile-frame">
+          <div class="mobile-top glass"><b>🌱 Primavera · Dia 3</b><span class="speed">⏸ &nbsp;1×</span><span class="badge">Ano 1</span></div>
+          <div class="needs">
+            <div class="mini-card"><span><span class="bar-title">👥 Aldeões</span><br><span class="bar-value">12/12</span></span><span class="meter"><span style="width:100%"></span></span></div>
+            <div class="mini-card"><span><span class="bar-title">🍲 Comida</span><br><span class="bar-value">49 · 4 dias</span></span><span class="meter"><span style="width:48%;background:#c78d47"></span></span></div>
+            <div class="mini-card"><span><span class="bar-title">🔥 Lenha</span><br><span class="bar-value">66 · 8 dias</span></span><span class="meter"><span style="width:70%"></span></span></div>
+            <div class="mini-card"><span><span class="bar-title">🪙 Prata</span><br><span class="bar-value">192</span></span><span class="badge">+12</span></div>
+          </div>
+          <div class="mobile-map-space"><div class="event-card mini-card"><div class="bar-title">Sugestão</div><b>Constrói uma casa</b><div class="bar-sub">A aldeia está sem espaço para crescer.</div></div></div>
+          <div class="nav-bottom glass"><span class="action"><span>🗺️</span><span>Aldeia</span></span><span class="action primary"><span>🔨</span><span>Construir</span></span><span class="action"><span>👥</span><span>Pessoas</span></span><span class="action"><span>📦</span><span>Recursos</span></span></div>
+        </div>
+      </div>
+    </section>
+    <div class="legend"><span>Pré-visualização de conceito; os botões são demonstrativos e não alteram a gravação.</span><span>Adapta-se a telemóvel e computador.</span></div>
+  </main>
+  <script>
+    const models = [
+      { id: 'one', note: 'Ideal para jogar em computador: recursos essenciais no topo e Construir, Gestão e Aldeões sempre acessíveis em baixo.' },
+      { id: 'two', note: 'Ideal para planeamento: reservas e alertas ficam sempre à vista; ao selecionar uma construção, aparecem as ações relevantes.' },
+      { id: 'three', note: 'Ideal para telemóvel: necessidades resumidas, sugestões claras e navegação em quatro áreas com botões grandes para toque.' }
+    ];
+    const stage = document.getElementById('stage');
+    const note = document.getElementById('model-note');
+    for (const model of models) {
+      const tab = document.getElementById(`tab-${model.id}`);
+      tab.addEventListener('click', () => {
+        stage.className = `stage model-${model.id}`;
+        note.textContent = model.note;
+        for (const item of models) {
+          const active = item.id === model.id;
+          document.getElementById(`tab-${item.id}`).setAttribute('aria-selected', String(active));
+          document.getElementById(`model-${item.id}`).hidden = !active;
+        }
+      });
+    }
+    document.querySelector('.tabs').addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      const activeIndex = models.findIndex(model => document.getElementById(`tab-${model.id}`).getAttribute('aria-selected') === 'true');
+      const step = event.key === 'ArrowRight' ? 1 : -1;
+      const next = models[(activeIndex + step + models.length) % models.length];
+      document.getElementById(`tab-${next.id}`).focus();
+      document.getElementById(`tab-${next.id}`).click();
+    });
+  </script>
+</body>
+</html>

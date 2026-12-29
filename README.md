@@ -25,6 +25,12 @@ Visita guiada com ilustração original, capturas do menu e da aldeia e vídeo d
 
 https://tulyoalvesentrega-code.github.io/cronicas-da-aldeia/apresentacao/
 
+## Modelos de interface
+
+Compara três propostas navegáveis para o HUD e a gestão do jogo:
+
+https://tulyoalvesentrega-code.github.io/cronicas-da-aldeia/interfaces/
+
 ## Executar localmente
 
 ```bash
