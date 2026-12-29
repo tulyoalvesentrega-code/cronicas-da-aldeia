@@ -1084,14 +1084,18 @@ forwardConsole(window.console, (line) => realParent.postMessage({ type: 'console
     <div class="menu-sec">
       <div class="menu-sec-title">Gravação Atual</div>
       <div id="save-summary" style="font-size:11px;color:var(--dim);">Ano 33 (Outono) • Pop: 376 • Seed: ALBION-2026 • Dif: normal</div>
+      <label for="world-name-input" class="menu-sec-title">Nome da aldeia</label>
+      <input class="menu-input" id="world-name-input" maxlength="32" value="Aldeia Nova" aria-label="Nome da aldeia a guardar">
+      <div style="font-size:10px;color:var(--dim)">Existe uma única gravação; iniciar outra aldeia substitui a atual.</div>
       <button class="btn active" id="btn-continue" style="width: 100%; padding: 8px; opacity: 1;">▶️ Continuar Jogo</button>
     </div>
     <div class="menu-sec">
       <div class="menu-sec-title">Novo Jogo</div>
       <div class="row">
-        <input class="menu-input" id="seed-input" value="ALBION-2026">
+        <input class="menu-input" id="seed-input" placeholder="Semente opcional — vazio = aleatória" aria-label="Semente opcional do mapa">
         <button class="btn sm" id="btn-rand-seed">🎲</button>
       </div>
+      <div style="font-size:10px;color:var(--dim)">Mundo infinito em pixel-art. Cada semente gera terreno e recursos diferentes; usa uma semente para repetir um mapa.</div>
       <div class="grid3">
         <button class="btn sm" data-diff="pacato">🌿 Pacato</button>
         <button class="btn sm active" data-diff="normal">⚖️ Normal</button>
@@ -1208,6 +1212,9 @@ try {
     for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
   }
+  function randomMapSeed() {
+    return `ALDEIA-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random() * 0x100000).toString(36).toUpperCase()}`;
+  }
   function rnd2(x, y, seed) {
     let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 1442695041);
     n = (n ^ (n >>> 13)) >>> 0;
@@ -1262,9 +1269,10 @@ try {
     return { terrain:'grass', res };
   }
 
-  function newState(seedStr, diff) {
+  function newState(seedStr, diff, worldName='Aldeia Nova') {
     const seedNum = hashStr(seedStr || 'ALBION-2026');
     const st = {
+      worldName: worldName.trim() || 'Aldeia Nova',
       seedStr: seedStr || 'ALBION-2026',
       seedNum, diff: diff || 'normal',
       year:1, season:0, day:1, totalDays:1, dayProg:0,
@@ -1432,6 +1440,8 @@ try {
 
   function saveGame(silent=false) {
     try {
+      const worldName = document.getElementById('world-name-input')?.value.trim();
+      if (worldName) state.worldName = worldName;
       const payload = JSON.stringify({ state, savedAt: Date.now() });
       localStorage.setItem(SAVE_KEY, payload);
       const d = new Date();
@@ -1452,6 +1462,7 @@ try {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.state && Array.isArray(parsed.state.buildings)) {
         state = parsed.state;
+        if (!state.worldName) state.worldName = `Aldeia ${state.seedStr || 'Antiga'}`;
         if (!state.depleted) state.depleted = {};
         for (const k of [...FOODS,'weapons','shields','carts']) state.res[k] = state.res[k] || 0;
         return true;
@@ -1473,7 +1484,7 @@ try {
       const p = JSON.parse(raw);
       const s = p.state;
       const sName = SEASONS[s.season]?.name || 'Primavera';
-      el.textContent = `Ano ${s.year} (${sName}) • Pop: ${s.villagers.length} • Seed: ${s.seedStr} • Dif: ${s.diff}`;
+      el.textContent = `${s.worldName || `Aldeia ${s.seedStr || ''}`} • Ano ${s.year} (${sName}) • Pop: ${s.villagers.length} • Seed: ${s.seedStr} • Dif: ${s.diff}`;
       btnCont.disabled = false;
       btnCont.style.opacity = '1';
     } catch (e) {
@@ -3596,10 +3607,19 @@ try {
   document.getElementById('btn-zoom-in').onclick = () => cam.zoom = Math.min(2.6, cam.zoom * 1.2);
   document.getElementById('btn-zoom-out').onclick = () => cam.zoom = Math.max(0.45, cam.zoom / 1.2);
   document.getElementById('btn-center').onclick = () => { cam.x = 0; cam.y = 0; };
-  document.getElementById('btn-menu').onclick = () => { refreshMenuSummary(); document.getElementById('main-menu-overlay').classList.remove('hidden'); };
+  document.getElementById('btn-menu').onclick = () => {
+    document.getElementById('world-name-input').value = state.worldName || '';
+    refreshMenuSummary();
+    document.getElementById('main-menu-overlay').classList.remove('hidden');
+  };
   document.getElementById('btn-close-menu').onclick = () => document.getElementById('main-menu-overlay').classList.add('hidden');
-  document.getElementById('btn-continue').onclick = () => { loadGame(); updateHUD(); document.getElementById('main-menu-overlay').classList.add('hidden'); };
-  document.getElementById('btn-rand-seed').onclick = () => document.getElementById('seed-input').value = 'ALDEIA-' + Math.floor(1000 + Math.random()*9000);
+  document.getElementById('btn-continue').onclick = () => {
+    loadGame();
+    document.getElementById('world-name-input').value = state.worldName || '';
+    updateHUD();
+    document.getElementById('main-menu-overlay').classList.add('hidden');
+  };
+  document.getElementById('btn-rand-seed').onclick = () => document.getElementById('seed-input').value = randomMapSeed();
   document.querySelectorAll('[data-diff]').forEach(btn => {
     btn.onclick = () => {
       selectedDiff = btn.dataset.diff;
@@ -3607,15 +3627,24 @@ try {
     };
   });
   document.getElementById('btn-new-game').onclick = () => {
-    const seed = document.getElementById('seed-input').value.trim() || 'ALBION-2026';
-    state = newState(seed, selectedDiff);
+    const seedInput = document.getElementById('seed-input');
+    const seed = seedInput.value.trim() || randomMapSeed();
+    const name = document.getElementById('world-name-input').value.trim() || 'Aldeia Nova';
+    state = newState(seed, selectedDiff, name);
+    seedInput.value = '';
+    document.getElementById('world-name-input').value = state.worldName;
     cam.x = 0; cam.y = 0; cam.zoom = 1.05;
     saveGame(true); updateHUD();
     document.getElementById('main-menu-overlay').classList.add('hidden');
     showToast(`Nova aldeia iniciada (${seed})`);
     showGuide();
   };
-  document.getElementById('btn-save-now').onclick = () => saveGame(false);
+  document.getElementById('btn-save-now').onclick = () => {
+    const name = document.getElementById('world-name-input').value.trim();
+    if (!name) return showToast('Escreve um nome para a aldeia antes de guardar.');
+    state.worldName = name;
+    saveGame(false);
+  };
   document.getElementById('btn-autosave-toggle').onclick = e => {
     autoSaveEnabled = !autoSaveEnabled;
     e.currentTarget.textContent = `🔄 Auto-Save: ${autoSaveEnabled ? 'ON' : 'OFF'}`;
@@ -3642,7 +3671,7 @@ try {
   window.addEventListener('resize', resize);
   window.addEventListener('beforeunload', () => saveGame(true));
 
-  if (!loadGame()) state = newState('ALBION-2026', 'normal');
+  if (!loadGame()) state = newState(randomMapSeed(), 'normal', 'Aldeia Nova');
   resize();
   buildToolbar();
   initMobileInterface();
